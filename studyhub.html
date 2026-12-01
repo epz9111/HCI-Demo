@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        background-color: white; /* Ensure the iframe has a white background */
+      }
+    </style>
+  </head>
+  <body>
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>StudyHub</title>
+        <link rel="stylesheet" href="styles.css" />
+      </head>
+      <body>
+        <header class="topbar">
+          <div class="logo"><span class="dot"></span>StudyHub</div>
+          <div class="search">🔍 Search assignments, docs, notes…</div>
+          <button class="resume-pill" id="resumePill">
+            ⏱ Resume “HCI Project” →
+          </button>
+          <div class="avatar">JM</div>
+        </header>
+        <div class="layout">
+          <aside class="sidebar">
+            <div class="side-title">My Tasks</div>
+            <div id="taskList">
+              <div
+                class="task active"
+                data-task="HCI Project"
+                data-course="CSCE 436"
+                data-due="Due Friday, 11:59 PM"
+              >
+                <div class="task-top">
+                  <span class="task-name">HCI Project</span
+                  ><span class="due soon">Fri</span>
+                </div>
+                <div class="task-meta">
+                  <span class="course-tag">CSCE 436</span> · 4 linked apps
+                </div>
+              </div>
+              <div
+                class="task"
+                data-task="Lab Report 3"
+                data-course="BIO 101"
+                data-due="Due Monday, 9:00 AM"
+              >
+                <div class="task-top">
+                  <span class="task-name">Lab Report 3</span
+                  ><span class="due mid">Mon</span>
+                </div>
+                <div class="task-meta">
+                  <span class="course-tag">BIO 101</span> · 3 linked apps
+                </div>
+              </div>
+              <div
+                class="task"
+                data-task="Problem Set 3"
+                data-course="MATH 154"
+                data-due="Due Nov 2"
+              >
+                <div class="task-top">
+                  <span class="task-name">Problem Set 3</span
+                  ><span class="due ok">Nov 2</span>
+                </div>
+                <div class="task-meta">
+                  <span class="course-tag">MATH 154</span> · 2 linked apps
+                </div>
+              </div>
+            </div>
+            <button class="new-task" id="newTaskBtn">+ New Task</button>
+          </aside>
+          <main class="main">
+            <div class="ws-head">
+              <div>
+                <div class="ws-title" id="wsTitle">HCI Project</div>
+                <div class="ws-sub" id="wsSub">
+                  CSCE 436 · Due Friday, 11:59 PM · Last worked 14 min ago
+                </div>
+              </div>
+              <button class="resume-all" id="resumeAllBtn">↻ Resume all</button>
+            </div>
+            <div class="section-label">
+              Workspace — all resources for this task
+            </div>
+            <div class="grid" id="resourceGrid">
+              <button class="tile add-tile" id="addResourceBtn">
+                <div class="tile-icon ic-add">＋</div>
+                Add resource
+              </button>
+            </div>
+          </main>
+        </div>
+        <div id="toast" class="toast"></div>
+
+        <script src="app.js"></script>
+      </body>
+    </html>
+
+    <script></script>
+  </body>
+</html>
