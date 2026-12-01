@@ -34,17 +34,32 @@ const addBtn = document.getElementById("addResourceBtn");
 function renderResources() {
     grid.querySelectorAll(".tile:not(.add-tile)").forEach((t) => t.remove());
     const items = contexts[activeTask] || [];
-    items.forEach((item) => {
+    items.forEach((item, index) => {
         const tile = document.createElement("div");
         tile.className = "tile";
         tile.innerHTML = `
-                        <span class="tile-badge">synced</span>
-                        <div class="tile-icon ${item.cls}">${item.icon}</div>
-                        <div class="tile-name">${item.name}</div>
-                        <div class="tile-src">${item.src}</div>`;
+      <button class="tile-remove" title="Remove resource">✕</button>
+      <span class="tile-badge">synced</span>
+      <div class="tile-icon ${item.cls}">${item.icon}</div>
+      <div class="tile-name">${item.name}</div>
+      <div class="tile-src">${item.src}</div>`;
+
+        // open the link when the tile (but not the remove button) is clicked
         if (item.url) {
-            tile.addEventListener("click", () => window.open(item.url, "_blank"));
+            tile.addEventListener("click", (e) => {
+                if (e.target.closest(".tile-remove")) return;
+                window.open(item.url, "_blank");
+            });
         }
+
+        // remove this resource from the task's context
+        tile.querySelector(".tile-remove").addEventListener("click", (e) => {
+            e.stopPropagation();
+            contexts[activeTask].splice(index, 1);
+            renderResources();
+            showToast(`Removed "${item.name}" from "${activeTask}"`);
+        });
+
         grid.insertBefore(tile, addBtn);
     });
 }
@@ -77,7 +92,6 @@ taskList.addEventListener("click", (e) => {
 
 // ---- Resume & Resume all ----
 resumePill.addEventListener("click", resumeActive);
-document.getElementById("resumeAllBtn").addEventListener("click", resumeActive);
 
 // ---- New Task (prompts for real details) ----
 document.getElementById("newTaskBtn").addEventListener("click", () => {
