@@ -1,107 +1,283 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>
-      body {
-        background-color: white; /* Ensure the iframe has a white background */
-      }
-    </style>
-  </head>
-  <body>
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>StudyHub</title>
-        <link rel="stylesheet" href="styles.css" />
-      </head>
-      <body>
-        <header class="topbar">
-          <div class="logo"><span class="dot"></span>StudyHub</div>
-          <div class="search">🔍 Search assignments, docs, notes…</div>
-          <button class="resume-pill" id="resumePill">
-            ⏱ Resume “HCI Project” →
-          </button>
-          <div class="avatar">JM</div>
-        </header>
-        <div class="layout">
-          <aside class="sidebar">
-            <div class="side-title">My Tasks</div>
-            <div id="taskList">
-              <div
-                class="task active"
-                data-task="HCI Project"
-                data-course="CSCE 436"
-                data-due="Due Friday, 11:59 PM"
-              >
-                <div class="task-top">
-                  <span class="task-name">HCI Project</span
-                  ><span class="due soon">Fri</span>
-                </div>
-                <div class="task-meta">
-                  <span class="course-tag">CSCE 436</span> · 4 linked apps
-                </div>
-              </div>
-              <div
-                class="task"
-                data-task="Lab Report 3"
-                data-course="BIO 101"
-                data-due="Due Monday, 9:00 AM"
-              >
-                <div class="task-top">
-                  <span class="task-name">Lab Report 3</span
-                  ><span class="due mid">Mon</span>
-                </div>
-                <div class="task-meta">
-                  <span class="course-tag">BIO 101</span> · 3 linked apps
-                </div>
-              </div>
-              <div
-                class="task"
-                data-task="Problem Set 3"
-                data-course="MATH 154"
-                data-due="Due Nov 2"
-              >
-                <div class="task-top">
-                  <span class="task-name">Problem Set 3</span
-                  ><span class="due ok">Nov 2</span>
-                </div>
-                <div class="task-meta">
-                  <span class="course-tag">MATH 154</span> · 2 linked apps
-                </div>
-              </div>
-            </div>
-            <button class="new-task" id="newTaskBtn">+ New Task</button>
-          </aside>
-          <main class="main">
-            <div class="ws-head">
-              <div>
-                <div class="ws-title" id="wsTitle">HCI Project</div>
-                <div class="ws-sub" id="wsSub">
-                  CSCE 436 · Due Friday, 11:59 PM · Last worked 14 min ago
-                </div>
-              </div>
-            </div>
-            <div class="section-label">
-              Workspace — all resources for this task
-            </div>
-            <div class="grid" id="resourceGrid">
-              <button class="tile add-tile" id="addResourceBtn">
-                <div class="tile-icon ic-add">＋</div>
-                Add resource
-              </button>
-            </div>
-          </main>
+    <title>StudyHub</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">
+            <span class="dot"></span>StudyHub
         </div>
-        <div id="toast" class="toast"></div>
 
-        <script src="app.js"></script>
-      </body>
-    </html>
+        <input
+            class="search"
+            id="searchInput"
+            placeholder="🔍 Search assignments, docs, notes…"
+            aria-label="Search assignments and resources"
+        />
 
-    <script></script>
-  </body>
+        <button class="resume-pill" id="resumePill">
+            ⏱ Resume “HCI Project” →
+        </button>
+
+        <div class="avatar">ME</div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="side-title">My Tasks</div>
+
+            <div id="taskList"></div>
+
+            <button class="new-task" id="newTaskBtn">
+                + New Task
+            </button>
+        </aside>
+
+        <main class="main">
+
+            <div class="ws-head">
+                <div>
+                    <div class="ws-title" id="wsTitle">
+                        HCI Project
+                    </div>
+
+                    <div class="ws-sub" id="wsSub">
+                        CSCE 436 · Due Friday, 11:59 PM
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">
+                Workspace — all resources for this task
+            </div>
+
+            <div class="grid" id="resourceGrid">
+
+                <button class="tile add-tile" id="addResourceBtn">
+                    <div class="tile-icon ic-add">＋</div>
+                    Add resource
+                </button>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Resource Picker Modal -->
+
+    <div class="modal-overlay" id="resourceModal" hidden>
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resourceModalTitle"
+        >
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="resourceModalTitle">Add a resource</h2>
+                    <p id="modalSubtitle">Add to HCI Project</p>
+                </div>
+
+                <button
+                    class="close-modal"
+                    id="closeResourceModal"
+                    aria-label="Close resource picker"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <div class="modal-section-header">
+                <h3>Default resources</h3>
+
+                <button class="text-btn" id="newDefaultBtn">
+                    + New default
+                </button>
+            </div>
+
+            <div class="default-list" id="defaultList"></div>
+
+            <div class="modal-divider"></div>
+
+            <button class="manual-add-btn" id="manualAddBtn">
+                ＋ Add resource manually
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Manual Resource / New Default Modal -->
+
+    <div class="modal-overlay" id="editorModal" hidden>
+
+        <div
+            class="modal small-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="editorTitle"
+        >
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="editorTitle">Add resource manually</h2>
+                    <p id="editorSubtitle">
+                        Enter the details of your resource.
+                    </p>
+                </div>
+
+                <button
+                    class="close-modal"
+                    id="closeEditorModal"
+                    aria-label="Close editor"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="resourceForm">
+
+                <label for="resourceName">Resource name</label>
+
+                <input
+                    id="resourceName"
+                    type="text"
+                    placeholder="e.g. Lecture Notes"
+                    required
+                />
+
+                <label for="resourceUrl">Resource URL</label>
+
+                <input
+                    id="resourceUrl"
+                    type="url"
+                    placeholder="https://..."
+                    required
+                />
+
+                <label class="checkbox-row" id="saveDefaultRow">
+
+                    <input type="checkbox" id="saveAsDefault" />
+
+                    Save this resource as a default
+
+                </label>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelEditorBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="saveResourceBtn"
+                    >
+                        Add resource
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- New Task Modal -->
+
+    <div class="modal-overlay" id="taskModal" hidden>
+
+        <div
+            class="modal small-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="newTaskTitle"
+        >
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="newTaskTitle">Create a new task</h2>
+                    <p>Organize your assignment and resources.</p>
+                </div>
+
+                <button
+                    class="close-modal"
+                    id="closeTaskModal"
+                    aria-label="Close new task"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="taskForm">
+
+                <label for="taskName">Task name</label>
+
+                <input
+                    id="taskName"
+                    placeholder="e.g. Final Project"
+                    required
+                />
+
+                <label for="taskCourse">Course</label>
+
+                <input
+                    id="taskCourse"
+                    placeholder="e.g. CSCE 436"
+                />
+
+                <label for="taskDue">Due date</label>
+
+                <input
+                    id="taskDue"
+                    placeholder="e.g. Friday, 11:59 PM"
+                />
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelTaskBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Create task
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="app.js"></script>
+
+</body>
 </html>
